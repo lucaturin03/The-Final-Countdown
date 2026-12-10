@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TFCD//The Final Countdown//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:tfcd-capodanno-2027@thefinalcountdown.it
+DTSTAMP:20261210T120000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:TFCD — The Final Countdown
+DESCRIPTION:Capodanno 2027. Orario e indirizzo in arrivo su https://thefi
+ nalcountdown.it
+LOCATION:Zona Monselice (PD)
+URL:https://thefinalcountdown.it/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:TFCD: mancano 3 giorni
+TRIGGER:-P2DT12H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
