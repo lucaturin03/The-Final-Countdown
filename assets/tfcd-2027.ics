@@ -5,12 +5,13 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:tfcd-capodanno-2027@thefinalcountdown.it
-DTSTAMP:20261210T120000Z
+DTSTAMP:20261210T150000Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:TFCD — The Final Countdown
-DESCRIPTION:Capodanno 2027. Orario e indirizzo in arrivo su https://thefi
- nalcountdown.it
+DESCRIPTION:Capodanno 2027. Evento 18+. Orario e indirizzo in arrivo su 
+ https://thefinalcountdown.it
 LOCATION:Zona Monselice (PD)
 URL:https://thefinalcountdown.it/
 BEGIN:VALARM
