@@ -316,7 +316,7 @@ footer p { margin: 0; }
   html { scroll-behavior: auto; }
   .strip__track { animation: none; }
   .cta, .egg__close { transition: none; }
-  .egg-tap, .egg-taken, .egg[open] .egg__card { animation: none; }
+  .egg[open] .egg__card { animation: none; }
 }
 </style>
 </head>
@@ -467,7 +467,7 @@ footer p { margin: 0; }
       glass.classList.remove('egg-taken');
       if (egg.showModal) egg.showModal(); else egg.setAttribute('open', '');
       confetti();
-    }, still ? 0 : 650);
+    }, 650);
   }
 
   glass.addEventListener('click', function () {
