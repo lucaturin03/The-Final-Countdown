@@ -5,9 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TFCD — The Final Countdown</title>
 <meta name="description" content="The Final Countdown. Iscriviti e prenditi il tuo bicchiere.">
+<link rel="canonical" href="https://thefinalcountdown.it/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Final Countdown">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://thefinalcountdown.it/">
 <meta property="og:title" content="TFCD — The Final Countdown">
 <meta property="og:description" content="Prendimi il 31-12-26. Capodanno 2027.">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image" content="https://thefinalcountdown.it/assets/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un calice attaccato al muro con il nastro adesivo nero: The Final Countdown, 31-12-26">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TFCD — The Final Countdown">
+<meta name="twitter:description" content="Prendimi il 31-12-26. Capodanno 2027.">
+<meta name="twitter:image" content="https://thefinalcountdown.it/assets/og.jpg">
 <meta name="theme-color" content="#d9d4d3">
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
@@ -235,6 +248,39 @@ h2 {
 .sheet iframe { display: block; width: 100%; height: min(1400px, 88vh); min-height: 640px; border: 0; background: #fff; }
 .fallback { margin: 48px 0 0; text-align: center; }
 .link { font-weight: 700; color: var(--pink-deep); text-underline-offset: 4px; }
+.note .note__cal { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .95rem; }
+.tickets { max-width: 560px; margin: 0 auto 72px; text-align: left; }
+.tickets__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin: 0 0 12px; }
+.tickets__kind { font-weight: 700; letter-spacing: .2em; text-transform: uppercase; font-size: .8rem; color: var(--ink-soft); }
+.tickets__pct { font-family: var(--marker); font-size: 2.6rem; line-height: .9; color: var(--pink); -webkit-text-stroke: .5px currentColor; transform: rotate(-2deg); white-space: nowrap; }
+.tickets__pct small { font-size: .55em; }
+.tickets__bar {
+  display: block;
+  height: 44px;
+  padding: 9px 12px;
+  transform: rotate(-1deg);
+  background:
+    linear-gradient(98deg, transparent 12%, rgba(255,255,255,.10) 22%, transparent 31%, transparent 58%, rgba(255,255,255,.07) 66%, transparent 76%),
+    linear-gradient(180deg, #1b1b1e, var(--tape) 35%, #060607);
+  clip-path: polygon(0 12%, 1.4% 0, 98.6% 0, 100% 16%, 99% 36%, 100% 55%, 98.9% 74%, 100% 90%, 99.1% 100%, 1.1% 100%, 0 85%, 1.2% 64%, .2% 42%, 1.3% 24%);
+}
+.tickets__fill {
+  display: block;
+  height: 100%;
+  width: var(--p);
+  background: linear-gradient(95deg, var(--pink) 20%, var(--pink-deep) 65%, var(--violet));
+  clip-path: polygon(0 4%, 100% 0, 98.4% 30%, 100% 52%, 97.8% 78%, 99.4% 100%, 0 96%);
+}
+.tickets.is-in .tickets__fill { animation: fill 1.6s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes fill { from { width: 0; } }
+.tickets__note { margin: 14px 0 0; color: var(--ink-soft); font-size: .95rem; }
+.tickets__note strong { color: var(--ink); }
+.invite { margin-top: 64px; }
+.invite__lead { margin: 0 0 18px; color: var(--ink-soft); }
+.invite__btn { font-size: clamp(2rem, 3.2vw, 2.4rem); padding-inline: 1em; border: 0; cursor: pointer; --rot: 1.5deg; transition: transform .18s ease; }
+.invite__btn:hover, .invite__btn:focus-visible { transform: rotate(-1deg) scale(1.05); }
+.invite__btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
+.invite__msg { min-height: 1.6em; margin: 14px 0 0; font-weight: 700; color: var(--pink-deep); }
 footer { padding: 32px 0 56px; text-align: center; color: var(--ink-soft); font-size: .9rem; }
 footer .tape { padding-block: .15em .35em; font-size: 3rem; margin-bottom: 20px; --rot: -2.5deg; }
 footer p { margin: 0; }
@@ -315,7 +361,8 @@ footer p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .strip__track { animation-duration: 84s; }
-  .cta, .egg__close { transition: none; }
+  .cta, .egg__close, .invite__btn { transition: none; }
+  .tickets.is-in .tickets__fill { animation: none; }
   .egg[open] .egg__card { animation: none; }
 }
 </style>
@@ -362,6 +409,10 @@ footer p { margin: 0; }
       <article class="note">
         <h3>Quando</h3>
         <p><strong>Giovedì 31 dicembre 2026</strong>Orario di apertura in arrivo. A mezzanotte si brinda.</p>
+        <p class="note__cal">
+          <a class="link" id="cal" href="assets/tfcd-2027.ics">Aggiungi al calendario →</a>
+          <a class="link" id="cal-g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=TFCD%20%E2%80%94%20The%20Final%20Countdown&amp;dates=20261231/20270101&amp;details=Capodanno%202027.%20Orario%20e%20indirizzo%20in%20arrivo%20su%20https%3A%2F%2Fthefinalcountdown.it&amp;location=Zona%20Monselice%20(PD)" target="_blank" rel="noopener">Google Calendar</a>
+        </p>
       </article>
       <article class="note">
         <h3>Dove</h3>
@@ -377,6 +428,12 @@ footer p { margin: 0; }
   <section class="wrap signup" id="iscrizione" aria-labelledby="t-form">
     <h2 id="t-form">Prenditi il tuo</h2>
     <p class="sub">Compila il form per esserci il 31-12-26.</p>
+    <!-- Aggiorna la percentuale qui: data-sold, --p e aria-valuenow -->
+    <div class="tickets" id="tickets" data-sold="60" data-until="2026-12-19">
+      <p class="tickets__head"><span class="tickets__kind">Regular ticket</span><span class="tickets__pct"><span id="tk-pct">60%</span> <small>andati</small></span></p>
+      <span class="tickets__bar" role="progressbar" aria-label="Regular ticket già presi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span class="tickets__fill" style="--p: 60%"></span></span>
+      <p class="tickets__note" id="tk-note">Disponibili fino al <strong>19/12</strong>.</p>
+    </div>
     <div class="sheet">
       <iframe
         src="https://docs.google.com/forms/d/e/1FAIpQLScBrWjwwdP3ITrrhqqXlpFcJcxXr6cOhUQUQt9FhJiXWmMaHQ/viewform?embedded=true"
@@ -384,6 +441,11 @@ footer p { margin: 0; }
         loading="lazy">Caricamento del form…</iframe>
     </div>
     <p class="fallback">Il form non si carica? <a class="link" href="https://forms.gle/MWmUUztxkCcTLemQ8" target="_blank" rel="noopener">Aprilo in una nuova scheda →</a></p>
+    <div class="invite">
+      <p class="invite__lead">Da soli non si brinda.</p>
+      <button class="tape invite__btn" type="button" id="share">Invita gli amici</button>
+      <p class="invite__msg" id="share-msg" role="status" aria-live="polite"></p>
+    </div>
   </section>
 </main>
 
@@ -430,6 +492,55 @@ footer p { margin: 0; }
   }
   timer = setInterval(tick, 1000);
   tick();
+})();
+</script>
+<script>
+/* Regular ticket, invita gli amici, calendario */
+(function () {
+  var tk = document.getElementById('tickets');
+  if (tk) {
+    var until = tk.getAttribute('data-until').split('-');
+    var deadline = Date.UTC(+until[0], until[1] - 1, +until[2]);
+    var rome = new Date(Date.now() + 3600e3); // a dicembre l'Italia è UTC+1
+    var today = Date.UTC(rome.getUTCFullYear(), rome.getUTCMonth(), rome.getUTCDate());
+    var days = Math.round((deadline - today) / 864e5);
+    var note = document.getElementById('tk-note');
+    if (days < 0) {
+      tk.hidden = true;
+    } else {
+      note.innerHTML = days === 0 ? '<strong>Ultimo giorno</strong> per i regular ticket: si chiude stanotte.'
+        : 'Disponibili fino al <strong>19/12</strong>: ' + (days === 1 ? 'ancora <strong>1 giorno</strong>.' : 'ancora <strong>' + days + ' giorni</strong>.');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (en) {
+          if (en[0].isIntersecting) { tk.classList.add('is-in'); io.disconnect(); }
+        }, { threshold: .6 });
+        io.observe(tk);
+      }
+    }
+  }
+
+  var btn = document.getElementById('share');
+  var msg = document.getElementById('share-msg');
+  var url = 'https://thefinalcountdown.it/';
+  var text = 'Il 31-12-26 si brinda al 2027 con The Final Countdown. Ti prendi il tuo bicchiere?';
+  function say(t) { msg.textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { msg.textContent = ''; }, 4000); }
+  if (btn) btn.addEventListener('click', function () {
+    if (navigator.share) {
+      navigator.share({ title: 'TFCD — The Final Countdown', text: text, url: url }).catch(function () {});
+    } else if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text + ' ' + url).then(function () {
+        say('Link copiato: incollalo dove vuoi.');
+      }, function () { window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener'); });
+    } else {
+      window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener');
+    }
+  });
+
+  // Su Android il file .ics non apre Google Calendar: usa direttamente il link di Google
+  if (/Android/i.test(navigator.userAgent)) {
+    var cal = document.getElementById('cal'), calG = document.getElementById('cal-g');
+    if (cal && calG) { cal.href = calG.href; cal.target = '_blank'; cal.rel = 'noopener'; calG.hidden = true; }
+  }
 })();
 </script>
 <script>
