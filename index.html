@@ -277,10 +277,10 @@ h2 {
 .invited { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 26px; }
 .invited__by { font-weight: 700; letter-spacing: .22em; text-transform: uppercase; font-size: .8rem; color: var(--ink-soft); }
 .invited__name { font-size: 1.9rem; --rot: 2deg; padding-inline: .6em; }
-.crew__grid { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(36px, 6vw, 88px); max-width: 920px; }
-.crew__story { position: relative; margin: 0; width: clamp(220px, 25vw, 280px); transform: rotate(-3deg); }
-.crew__story canvas { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--paper); box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 24px 40px -16px rgba(0,0,0,.45); }
-.crew__story::before, .crew__card::before {
+.crew { text-align: center; }
+.crew h2 { transform-origin: center; }
+.crew .sub { margin-inline: auto; }
+.crew__card::before {
   content: "";
   position: absolute; z-index: 1; top: -16px; left: 50%;
   width: 46%; height: 34px;
@@ -293,8 +293,9 @@ h2 {
 .crew__card {
   position: relative;
   background: var(--paper);
-  padding: 46px clamp(22px, 3vw, 34px) 30px;
-  text-align: left;
+  max-width: 480px;
+  margin-inline: auto;
+  padding: 46px clamp(22px, 3vw, 34px) 26px;
   transform: rotate(.8deg);
   box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 14px 26px -12px rgba(0,0,0,.3);
 }
@@ -307,16 +308,15 @@ h2 {
   background: transparent;
   border: 0; border-bottom: 3px solid var(--ink); border-radius: 0;
   padding: 6px 2px;
+  text-align: center;
 }
 .crew__input:focus { outline: none; border-bottom-color: var(--pink); }
+.crew__input::placeholder { color: #a19d97; font-weight: 500; }
 .crew__hint { margin: 10px 0 28px; font-size: .9rem; color: var(--ink-soft); }
-.crew__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 22px; }
 .crew__btn { font-size: clamp(1.7rem, 2.6vw, 2rem); padding-inline: .8em; border: 0; cursor: pointer; transition: transform .18s ease; }
-.crew__btn + .crew__btn { --rot: 1.5deg; }
 .crew__btn:hover, .crew__btn:focus-visible { transform: rotate(-1deg) scale(1.05); }
 .crew__btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
 .crew__msg { min-height: 1.5em; margin: 16px 0 0; font-weight: 700; color: var(--pink-deep); }
-.crew__tip { margin: 4px 0 0; font-size: .9rem; color: var(--ink-soft); }
 .float-cta {
   --rot: -2deg;
   position: fixed; z-index: 40; left: 50%;
@@ -396,10 +396,6 @@ footer p { margin: 0; }
   h1 span:nth-child(n) { margin-left: 0; }
   .hero__lead { margin-inline: auto; }
   .invited { justify-content: center; }
-  .crew__grid { grid-template-columns: 1fr; justify-items: center; margin-inline: auto; }
-  .crew__story { width: min(240px, 62vw); }
-  .crew__card { width: 100%; max-width: 440px; }
-  .crew__actions { justify-content: center; }
   main section { text-align: center; }
   .sub { margin-inline: auto; }
   .note { text-align: left; }
@@ -496,23 +492,14 @@ footer p { margin: 0; }
   </section>
 
   <section class="wrap crew" id="passaparola" aria-labelledby="t-crew" hidden>
-    <h2 id="t-crew">Io ci sono</h2>
-    <p class="sub">Da soli non si brinda. Crea la tua storia per Instagram e manda il tuo invito: chi apre il tuo link vede che arriva da te.</p>
-    <div class="crew__grid">
-      <figure class="crew__story">
-        <canvas id="story" width="1080" height="1920" role="img" aria-label="Anteprima della storia: Io ci sono. E tu? The Final Countdown, 31-12-26"></canvas>
-      </figure>
-      <div class="crew__card">
-        <label class="crew__label" for="me">Il tuo nome</label>
-        <input class="crew__input" id="me" type="text" maxlength="18" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="done">
-        <p class="crew__hint">Lo scriviamo sul nastro della tua storia e nel tuo link. Puoi anche lasciarlo vuoto.</p>
-        <div class="crew__actions">
-          <button class="tape crew__btn" type="button" id="story-btn">Condividi la storia</button>
-          <button class="tape crew__btn" type="button" id="share">Invita gli amici</button>
-        </div>
-        <p class="crew__msg" id="share-msg" role="status" aria-live="polite"></p>
-        <p class="crew__tip">Nella storia aggiungi lo sticker <strong>Link</strong> con thefinalcountdown.it e tagga <strong>@tfcd_2027</strong>.</p>
-      </div>
+    <h2 id="t-crew">Porta gli amici</h2>
+    <p class="sub">Da soli non si brinda. Scrivi il tuo nome e manda il tuo invito: chi apre il tuo link vede che arriva da te.</p>
+    <div class="crew__card">
+      <label class="crew__label" for="me">Il tuo nome</label>
+      <input class="crew__input" id="me" type="text" placeholder="Scrivilo qui" maxlength="18" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+      <p class="crew__hint">Lo mettiamo nel tuo link. Puoi anche lasciarlo vuoto.</p>
+      <button class="tape crew__btn" type="button" id="share">Invita gli amici</button>
+      <p class="crew__msg" id="share-msg" role="status" aria-live="polite"></p>
     </div>
   </section>
 </main>
@@ -583,7 +570,7 @@ footer p { margin: 0; }
 })();
 </script>
 <script>
-/* Passaparola: invito personale, storia Instagram, pulsante Iscriviti sempre a portata */
+/* Passaparola: invito personale e pulsante Iscriviti sempre a portata */
 (function () {
   var SITE = 'https://thefinalcountdown.it/';
   function clean(v) { return String(v || '').replace(/[^\p{L}\p{M}' .-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 18); }
@@ -621,162 +608,9 @@ footer p { margin: 0; }
     }
   });
 
-  // Storia Instagram 1080x1920 disegnata nel browser
-  var canvas = document.getElementById('story');
-  var storyBtn = document.getElementById('story-btn');
-  var W = 1080, H = 1920;
-  var MARKER = '"Graffiti Drip", "Marker Felt", "Comic Sans MS", cursive';
-  var BODY = '"Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif';
-  var EDGE = [[0, .09], [.014, 0], [.986, 0], [1, .14], [.99, .31], [1, .5], [.989, .68], [1, .86], [.991, 1], [.011, 1], [0, .83], [.012, .62], [.002, .41], [.013, .23]];
-  var assets = null, blob = null, wanted = false, n = 0;
-  var phone = window.matchMedia('(pointer: coarse)').matches;
-  var canShareFiles = false;
-  try { canShareFiles = !!(navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.jpg', { type: 'image/jpeg' })] })); } catch (e) {}
-  var useShare = phone && canShareFiles;
-  if (!useShare) storyBtn.textContent = 'Scarica la storia';
-
-  function rad(d) { return d * Math.PI / 180; }
-  function ink(ctx, x0, x1) {
-    var g = ctx.createLinearGradient(x0, 0, x1, 0);
-    g.addColorStop(0, '#e22d93'); g.addColorStop(.2, '#e22d93'); g.addColorStop(.65, '#b8328f'); g.addColorStop(1, '#8f3fa8');
-    return g;
-  }
-  function fit(ctx, text, size, maxW) {
-    ctx.font = size + 'px ' + MARKER;
-    var w = ctx.measureText(text).width;
-    if (w > maxW) { size = Math.floor(size * maxW / w); ctx.font = size + 'px ' + MARKER; }
-    return size;
-  }
-  function capHeight(ctx, size) { var m = ctx.measureText('H'); return m.actualBoundingBoxAscent || size * .72; }
-  function marker(ctx, text, x, y, size, rot, maxW) {
-    ctx.save(); ctx.translate(x, y); ctx.rotate(rad(rot));
-    size = fit(ctx, text, size, maxW);
-    var w = ctx.measureText(text).width;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = ink(ctx, -w / 2, w / 2);
-    ctx.fillText(text, 0, capHeight(ctx, size) / 2);
-    ctx.restore();
-  }
-  function tape(ctx, text, x, y, size, rot, maxW) {
-    ctx.save(); ctx.translate(x, y); ctx.rotate(rad(rot));
-    size = fit(ctx, text, size, maxW - 1.5 * size);
-    var tw = ctx.measureText(text).width, w = tw + 1.5 * size, h = 1.55 * size;
-    ctx.beginPath();
-    EDGE.forEach(function (p, i) { var px = -w / 2 + p[0] * w, py = -h / 2 + p[1] * h; if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); });
-    ctx.closePath();
-    var g = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
-    g.addColorStop(0, '#1b1b1e'); g.addColorStop(.35, '#0c0c0d'); g.addColorStop(1, '#060607');
-    ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 6;
-    ctx.fillStyle = g; ctx.fill();
-    ctx.shadowColor = 'transparent';
-    var s = ctx.createLinearGradient(-w / 2, -h * .07, w / 2, h * .07);
-    s.addColorStop(.12, 'rgba(255,255,255,0)'); s.addColorStop(.22, 'rgba(255,255,255,.10)'); s.addColorStop(.31, 'rgba(255,255,255,0)');
-    s.addColorStop(.58, 'rgba(255,255,255,0)'); s.addColorStop(.66, 'rgba(255,255,255,.07)'); s.addColorStop(.76, 'rgba(255,255,255,0)');
-    ctx.fillStyle = s; ctx.fill();
-    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = ink(ctx, -tw / 2, tw / 2);
-    ctx.fillText(text, 0, capHeight(ctx, size) / 2);
-    ctx.restore();
-  }
-  function spaced(ctx, text, cx, y, track) {
-    var chars = text.split(''), widths = chars.map(function (c) { return ctx.measureText(c).width; });
-    var x = cx - (widths.reduce(function (a, b) { return a + b; }, 0) + track * (chars.length - 1)) / 2;
-    ctx.textAlign = 'left';
-    chars.forEach(function (c, i) { ctx.fillText(c, x, y); x += widths[i] + track; });
-  }
-  function draw(name) {
-    var ctx = canvas.getContext('2d'), glass = assets[0], wall = assets[1];
-    ctx.fillStyle = '#d9d4d3'; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = ctx.createPattern(wall, 'repeat'); ctx.fillRect(0, 0, W, H);
-    var hi = ctx.createRadialGradient(W / 2, 0, 0, W / 2, 0, H * .75);
-    hi.addColorStop(0, 'rgba(255,255,255,.35)'); hi.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = hi; ctx.fillRect(0, 0, W, H);
-    var lo = ctx.createRadialGradient(W / 2, H * 1.1, 0, W / 2, H * 1.1, H * .6);
-    lo.addColorStop(0, 'rgba(0,0,0,.10)'); lo.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = lo; ctx.fillRect(0, 0, W, H);
-
-    ctx.fillStyle = '#55534f'; ctx.font = '700 34px ' + BODY;
-    spaced(ctx, 'CAPODANNO 2027', W / 2, 236, 9);
-    marker(ctx, 'THE FINAL', W / 2, 318, 124, -3, 900);
-    marker(ctx, 'COUNTDOWN', W / 2, 446, 124, -3, 920);
-
-    ctx.save(); ctx.translate(W / 2, 772); ctx.rotate(rad(-4));
-    ctx.shadowColor = 'rgba(0,0,0,.22)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 16;
-    var gw = 590, gh = gw * glass.naturalHeight / glass.naturalWidth;
-    ctx.drawImage(glass, -gw / 2, -gh / 2, gw, gh);
-    ctx.restore();
-
-    if (name) tape(ctx, name, W / 2 + 100, 984, 82, 5, 660);
-    tape(ctx, 'IO CI SONO', W / 2, 1176, 148, -3, 980);
-    marker(ctx, 'E TU?', W / 2, 1384, 150, 2, 900);
-    tape(ctx, '31-12-26', W / 2 - 20, 1548, 70, 2, 600);
-
-    ctx.fillStyle = '#141415'; ctx.font = '700 36px ' + BODY; ctx.textAlign = 'center';
-    ctx.fillText('thefinalcountdown.it  ·  @tfcd_2027', W / 2, 1668);
-  }
-  function render() {
-    if (!assets) return;
-    draw(myName());
-    blob = null;
-    var id = ++n;
-    canvas.toBlob(function (b) {
-      if (id !== n) return;
-      blob = b;
-      if (wanted) { wanted = false; deliver(); }
-    }, 'image/jpeg', .92);
-  }
-  function save() {
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'tfcd-io-ci-sono.jpg';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
-    say('Storia salvata: pubblicala su Instagram.');
-  }
-  function deliver() {
-    var file = new File([blob], 'tfcd-io-ci-sono.jpg', { type: 'image/jpeg' });
-    if (useShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file] }).catch(function (e) { if (!e || e.name !== 'AbortError') save(); });
-    } else {
-      save();
-    }
-  }
-  storyBtn.addEventListener('click', function () {
-    if (blob) deliver();
-    else { wanted = true; say('Un attimo, sto preparando la storia…'); }
-  });
-  var typing;
   me.addEventListener('input', function () {
-    clearTimeout(typing);
-    typing = setTimeout(function () {
-      try { localStorage.setItem('tfcd-nome', myName()); } catch (e) {}
-      render();
-    }, 180);
+    try { localStorage.setItem('tfcd-nome', myName()); } catch (e) {}
   });
-
-  function load(src) {
-    return new Promise(function (ok, ko) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = ko; i.src = src; });
-  }
-  var started = false;
-  function start() {
-    if (started) return;
-    started = true;
-    var fonts = document.fonts ? Promise.all([
-      document.fonts.load('100px "Graffiti Drip"'),
-      document.fonts.load('700 36px "Space Grotesk"')
-    ]).catch(function () {}) : null;
-    Promise.all([load('assets/glass.webp'), load('assets/wall.jpg'), fonts]).then(function (r) {
-      assets = r; render();
-    }, function () { crew.hidden = true; });
-  }
-  if ('IntersectionObserver' in window) {
-    var so = new IntersectionObserver(function (en) {
-      if (en[0].isIntersecting) { start(); so.disconnect(); }
-    }, { rootMargin: '600px 0px' });
-    so.observe(crew);
-  } else {
-    start();
-  }
 
   // Pulsante "Iscriviti!" fisso: compare quando non si vedono né l'inizio della pagina né il form
   var fab = document.getElementById('float-cta');
