@@ -48,6 +48,7 @@
   --body: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
@@ -273,12 +274,60 @@ h2 {
 }
 .posti.is-in .posti__fill { animation: fill 1.6s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes fill { from { width: 0; } }
-.invite { margin-top: 64px; }
-.invite__lead { margin: 0 0 18px; color: var(--ink-soft); }
-.invite__btn { font-size: clamp(2rem, 3.2vw, 2.4rem); padding-inline: 1em; border: 0; cursor: pointer; --rot: 1.5deg; transition: transform .18s ease; }
-.invite__btn:hover, .invite__btn:focus-visible { transform: rotate(-1deg) scale(1.05); }
-.invite__btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
-.invite__msg { min-height: 1.6em; margin: 14px 0 0; font-weight: 700; color: var(--pink-deep); }
+.invited { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 26px; }
+.invited__by { font-weight: 700; letter-spacing: .22em; text-transform: uppercase; font-size: .8rem; color: var(--ink-soft); }
+.invited__name { font-size: 1.9rem; --rot: 2deg; padding-inline: .6em; }
+.crew { text-align: center; }
+.crew h2 { transform-origin: center; }
+.crew .sub { margin-inline: auto; }
+.crew__card::before {
+  content: "";
+  position: absolute; z-index: 1; top: -16px; left: 50%;
+  width: 46%; height: 34px;
+  transform: translateX(-50%) rotate(var(--t, 3deg));
+  background:
+    linear-gradient(98deg, transparent 20%, rgba(255,255,255,.12) 34%, transparent 48%),
+    linear-gradient(180deg, #1b1b1e, var(--tape) 40%, #060607);
+  clip-path: polygon(0 10%, 3% 0, 97% 0, 100% 18%, 98% 40%, 100% 62%, 97.5% 84%, 100% 100%, 2% 100%, 0 80%, 2.5% 55%, .5% 32%);
+}
+.crew__card {
+  position: relative;
+  background: var(--paper);
+  max-width: 480px;
+  margin-inline: auto;
+  padding: 46px clamp(22px, 3vw, 34px) 26px;
+  transform: rotate(.8deg);
+  box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 14px 26px -12px rgba(0,0,0,.3);
+}
+.crew__card::before { --t: -3deg; width: 34%; }
+.crew__label { display: block; font-family: var(--marker); font-size: 2.6rem; line-height: 1; color: var(--pink); margin: 0 0 12px; }
+.crew__input {
+  width: 100%;
+  font: 700 1.35rem var(--body);
+  color: var(--ink);
+  background: transparent;
+  border: 0; border-bottom: 3px solid var(--ink); border-radius: 0;
+  padding: 6px 2px;
+  text-align: center;
+}
+.crew__input:focus { outline: none; border-bottom-color: var(--pink); }
+.crew__input::placeholder { color: #a19d97; font-weight: 500; }
+.crew__hint { margin: 10px 0 28px; font-size: .9rem; color: var(--ink-soft); }
+.crew__btn { font-size: clamp(1.7rem, 2.6vw, 2rem); padding-inline: .8em; border: 0; cursor: pointer; transition: transform .18s ease; }
+.crew__btn:hover, .crew__btn:focus-visible { transform: rotate(-1deg) scale(1.05); }
+.crew__btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
+.crew__msg { min-height: 1.5em; margin: 16px 0 0; font-weight: 700; color: var(--pink-deep); }
+.float-cta {
+  --rot: -2deg;
+  position: fixed; z-index: 40; left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  font-size: 2rem; padding-inline: .9em;
+  transform: translate(-50%, 160%) rotate(var(--rot));
+  opacity: 0; visibility: hidden;
+  transition: transform .35s cubic-bezier(.3,1.4,.5,1), opacity .2s, visibility 0s .35s;
+}
+.float-cta.is-on { transform: translate(-50%, 0) rotate(var(--rot)); opacity: 1; visibility: visible; transition: transform .35s cubic-bezier(.3,1.4,.5,1), opacity .2s; }
+.float-cta:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
 footer { padding: 32px 0 56px; text-align: center; color: var(--ink-soft); font-size: .9rem; }
 footer .tape { padding-block: .15em .35em; font-size: 3rem; margin-bottom: 20px; --rot: -2.5deg; }
 footer p { margin: 0; }
@@ -346,6 +395,7 @@ footer p { margin: 0; }
   h1, h2 { transform-origin: center; }
   h1 span:nth-child(n) { margin-left: 0; }
   .hero__lead { margin-inline: auto; }
+  .invited { justify-content: center; }
   main section { text-align: center; }
   .sub { margin-inline: auto; }
   .note { text-align: left; }
@@ -359,7 +409,7 @@ footer p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .strip__track { animation-duration: 84s; }
-  .cta, .egg__close, .invite__btn { transition: none; }
+  .cta, .egg__close, .crew__btn, .float-cta, .float-cta.is-on { transition: none; }
   .posti.is-in .posti__fill { animation: none; }
   .egg[open] .egg__card { animation: none; }
 }
@@ -373,6 +423,7 @@ footer p { margin: 0; }
          alt="Un calice di vino bianco attaccato al muro con strisce di nastro adesivo nero">
   </div>
   <div class="hero__text">
+    <p class="invited" id="invited" hidden><span class="invited__by">Ti ha invitato</span><span class="tape invited__name"><span class="ink" id="invited-name"></span></span></p>
     <p class="kicker">Capodanno 2027</p>
     <h1><span>The</span><span>Final</span><span>Countdown</span></h1>
     <div><span class="tape hero__date"><span class="ink">Prendimi il 31-12-26</span></span></div>
@@ -438,10 +489,17 @@ footer p { margin: 0; }
         loading="lazy">Caricamento del form…</iframe>
     </div>
     <p class="fallback">Il form non si carica? <a class="link" href="https://forms.gle/MWmUUztxkCcTLemQ8" target="_blank" rel="noopener">Aprilo in una nuova scheda →</a></p>
-    <div class="invite">
-      <p class="invite__lead">Da soli non si brinda.</p>
-      <button class="tape invite__btn" type="button" id="share">Invita gli amici</button>
-      <p class="invite__msg" id="share-msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="wrap crew" id="passaparola" aria-labelledby="t-crew" hidden>
+    <h2 id="t-crew">Porta gli amici</h2>
+    <p class="sub">Da soli non si brinda. Scrivi il tuo nome e manda il tuo invito: chi apre il tuo link vede che arriva da te.</p>
+    <div class="crew__card">
+      <label class="crew__label" for="me">Il tuo nome</label>
+      <input class="crew__input" id="me" type="text" placeholder="Scrivilo qui" maxlength="18" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+      <p class="crew__hint">Lo mettiamo nel tuo link. Puoi anche lasciarlo vuoto.</p>
+      <button class="tape crew__btn" type="button" id="share">Invita gli amici</button>
+      <p class="crew__msg" id="share-msg" role="status" aria-live="polite"></p>
     </div>
   </section>
 </main>
@@ -454,6 +512,8 @@ footer p { margin: 0; }
     <span>@tfcd_2027</span>
   </a>
 </footer>
+
+<a class="tape float-cta" id="float-cta" href="#iscrizione"><span class="ink">Iscriviti!</span></a>
 
 <dialog class="egg" id="egg" aria-labelledby="egg-t">
  <div class="egg__card">
@@ -492,7 +552,7 @@ footer p { margin: 0; }
 })();
 </script>
 <script>
-/* Barra dei posti, invita gli amici, calendario */
+/* Barra dei posti e calendario */
 (function () {
   var bar = document.getElementById('posti');
   if (bar && 'IntersectionObserver' in window) {
@@ -502,27 +562,69 @@ footer p { margin: 0; }
     io.observe(bar);
   }
 
-  var btn = document.getElementById('share');
+  // Su Android il file .ics non apre Google Calendar: usa direttamente il link di Google
+  if (/Android/i.test(navigator.userAgent)) {
+    var cal = document.getElementById('cal'), calG = document.getElementById('cal-g');
+    if (cal && calG) { cal.href = calG.href; cal.target = '_blank'; cal.rel = 'noopener'; calG.hidden = true; }
+  }
+})();
+</script>
+<script>
+/* Passaparola: invito personale e pulsante Iscriviti sempre a portata */
+(function () {
+  var SITE = 'https://thefinalcountdown.it/';
+  function clean(v) { return String(v || '').replace(/[^\p{L}\p{M}' .-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 18); }
+
+  // Chi arriva da un invito vede chi l'ha invitato
+  var from = clean(new URLSearchParams(location.search).get('da'));
+  var invited = document.getElementById('invited');
+  if (from && invited) {
+    document.getElementById('invited-name').textContent = from;
+    invited.hidden = false;
+  }
+
+  var crew = document.getElementById('passaparola');
+  var me = document.getElementById('me');
   var msg = document.getElementById('share-msg');
-  var url = 'https://thefinalcountdown.it/';
-  var text = 'Il 31-12-26 si brinda al 2027 con The Final Countdown. Ti prendi il tuo bicchiere?';
-  function say(t) { msg.textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { msg.textContent = ''; }, 4000); }
-  if (btn) btn.addEventListener('click', function () {
+  if (!crew || !me) return;
+  crew.hidden = false;
+  try { me.value = clean(localStorage.getItem('tfcd-nome')); } catch (e) {}
+  function myName() { return clean(me.value); }
+  function say(t) { msg.textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { msg.textContent = ''; }, 5000); }
+
+  // Invita gli amici: il link porta il tuo nome
+  document.getElementById('share').addEventListener('click', function () {
+    var n = myName();
+    var url = SITE + (n ? '?da=' + encodeURIComponent(n) : '');
+    var text = 'Il 31-12-26 si brinda al 2027 con The Final Countdown. Io ci sono, e tu? Prenditi il tuo bicchiere:';
     if (navigator.share) {
       navigator.share({ title: 'TFCD — The Final Countdown', text: text, url: url }).catch(function () {});
     } else if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text + ' ' + url).then(function () {
-        say('Link copiato: incollalo dove vuoi.');
+        say('Invito copiato: incollalo dove vuoi.');
       }, function () { window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener'); });
     } else {
       window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener');
     }
   });
 
-  // Su Android il file .ics non apre Google Calendar: usa direttamente il link di Google
-  if (/Android/i.test(navigator.userAgent)) {
-    var cal = document.getElementById('cal'), calG = document.getElementById('cal-g');
-    if (cal && calG) { cal.href = calG.href; cal.target = '_blank'; cal.rel = 'noopener'; calG.hidden = true; }
+  me.addEventListener('input', function () {
+    try { localStorage.setItem('tfcd-nome', myName()); } catch (e) {}
+  });
+
+  // Pulsante "Iscriviti!" fisso: compare quando non si vedono né l'inizio della pagina né il form
+  var fab = document.getElementById('float-cta');
+  if (fab && 'IntersectionObserver' in window) {
+    var visible = [];
+    var fo = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        var i = visible.indexOf(e.target);
+        if (e.isIntersecting && i < 0) visible.push(e.target);
+        if (!e.isIntersecting && i >= 0) visible.splice(i, 1);
+      });
+      fab.classList.toggle('is-on', visible.length === 0);
+    });
+    [document.querySelector('.hero'), document.getElementById('iscrizione'), crew, document.querySelector('footer')].forEach(function (el) { if (el) fo.observe(el); });
   }
 })();
 </script>
