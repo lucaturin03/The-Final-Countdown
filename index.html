@@ -81,16 +81,38 @@ a { color: inherit; }
   gap: clamp(24px, 4vw, 64px);
   padding-block: clamp(16px, 3vw, 40px) clamp(48px, 6vw, 80px);
 }
-.hero__photo {
+.hero__glass {
+  position: relative;
   width: 100%;
   max-width: 540px;
   justify-self: center;
-  height: auto;
   align-self: center;
+}
+.hero__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transform: rotate(-4deg);
   filter: drop-shadow(0 10px 14px rgba(0,0,0,.18));
 }
 .hero__text { padding-block: 16px; }
+.hint {
+  position: absolute; top: -2%; right: -4%;
+  display: flex; flex-direction: column; align-items: flex-end;
+  font-family: var(--marker);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  line-height: 1;
+  color: var(--pink);
+  -webkit-text-stroke: .4px currentColor;
+  text-align: right;
+  transform: rotate(8deg);
+  pointer-events: none;
+  animation: hint 2.4s ease-in-out infinite;
+}
+.hint svg { width: 2.6em; height: 2.2em; margin-right: 2.4em; margin-top: .1em; }
+@keyframes hint { 50% { transform: rotate(5deg) translateY(-6px); } }
 .kicker {
   font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
   font-size: .8rem; color: var(--ink-soft); margin: 0 0 28px;
@@ -287,7 +309,8 @@ footer p { margin: 0; }
 .confetti { position: fixed; top: -20px; width: 10px; height: 16px; z-index: 9999; pointer-events: none; }
 @media (max-width: 820px) {
   .hero { grid-template-columns: 1fr; align-content: center; text-align: center; padding-block: 8px 40px; gap: 0; }
-  .hero__photo { width: min(340px, 80vw); margin-bottom: 18px; }
+  .hero__glass { width: min(340px, 80vw); margin-bottom: 18px; }
+  .hint { top: 3%; right: -5%; font-size: 1.25rem; }
   .hero__text { padding-block: 0; }
   .kicker { margin-bottom: 24px; }
   h1 { font-size: clamp(2.6rem, 13.5vw, 5.4rem); margin-bottom: 30px; }
@@ -309,15 +332,21 @@ footer p { margin: 0; }
   html { scroll-behavior: auto; }
   .strip__track { animation: none; }
   .cta, .egg__close { transition: none; }
-  .egg-tap, .egg-taken, .egg[open] .egg__card { animation: none; }
+  .hint, .egg-tap, .egg-taken, .egg[open] .egg__card { animation: none; }
 }
 </style>
 </head>
 <body>
 
 <header class="hero wrap">
-  <img class="hero__photo" src="assets/glass.webp" width="924" height="919"
-       alt="Un calice di vino bianco attaccato al muro con strisce di nastro adesivo nero">
+  <div class="hero__glass">
+    <img class="hero__photo" src="assets/glass.webp" width="924" height="919"
+         alt="Un calice di vino bianco attaccato al muro con strisce di nastro adesivo nero">
+    <p class="hint" aria-hidden="true">
+      <span>Psst… prendimi<br>5 volte</span>
+      <svg viewBox="0 0 60 50" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M54 4C50 26 34 40 8 42"/><path d="M18 33 7 42l12 6"/></svg>
+    </p>
+  </div>
   <div class="hero__text">
     <p class="kicker">Capodanno 2027</p>
     <h1><span>The</span><span>Final</span><span>Countdown</span></h1>
@@ -356,7 +385,7 @@ footer p { margin: 0; }
       </article>
       <article class="note">
         <h3>Dove</h3>
-        <p><strong>Bassa Padovana, sotto i Colli</strong>Curiosa/o? <a class="link" href="https://instagram.com/tfcd_2027" target="_blank" rel="noopener">Scrivici in direct</a>. Oppure iscriviti e te lo diciamo noi.</p>
+        <p><strong>Zona Monselice</strong>Curiosa/o? <a class="link" href="https://instagram.com/tfcd_2027" target="_blank" rel="noopener">Scrivici in direct</a>. Oppure iscriviti e te lo diciamo noi.</p>
       </article>
       <article class="note">
         <h3>Come</h3>
